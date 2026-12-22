@@ -144,8 +144,15 @@ while True:
             results = final_touches(results)
            
             print('\n¡Se generó el reporte!')
-            print('Se ha guardado con el nombre "reporte_presupuesto_anual.xlsx" ')
-            excel_styler(results, 'reporte_presupuesto_anual.xlsx')
+            report_filename = (
+                f"reporte_presupuesto_anual_{helper_month_year.replace(' ', '_')}.xlsx"
+            )
+            print(f'Se ha guardado con el nombre "{report_filename}" ')
+            excel_styler(
+                results,
+                report_filename,
+                report_period=helper_month_year,
+            )
             break
         elif can_continue == 'n':
             break

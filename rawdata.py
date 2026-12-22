@@ -1,8 +1,6 @@
 import pandas as pd
 from pathlib import Path
 import os
-import aesthetic
-import time
 
 def rawdata_get_xlsx(folder_path):
     """Load and prepare rawdata."""
@@ -94,7 +92,7 @@ def month_year(folder_path):
     for file in work_files:
         filename = os.path.basename(file)
         filename = filename.split()
-        filename_month = filename[3]
+        filename_month = filename[3].lower()
         filename_year = filename[4]
         filename_year = filename_year.split(sep='.')
         filename_year = filename_year[0]
@@ -104,6 +102,10 @@ def month_year(folder_path):
     return months, years
 
 def prepare_rawdata(sequence, rawdata_folder_path):
+    """
+    Infer most recent month represented by the raw data
+    by the filename.
+    """
     # Read Raw Data files and create DataFrame.
     rawdata = rawdata_get_xlsx(rawdata_folder_path)
 

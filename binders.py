@@ -8,7 +8,6 @@ from environs import env
 from rawdata import (
     prepare_rawdata,
     data_input_checks,
-    template_generator,
 )
 
 from reporter import (
@@ -65,20 +64,16 @@ def directory_reader(template_file, rawdata_folder_path, budget_folder_path):
 
     # Check for Raw Data folder.
     if rawdata_folder_path.is_dir():
-        display_str += f'++ Ya existe la carpeta Balanzas de comprobación en {rawdata_folder_path}\n'
+        pass
     else:
         rawdata_folder_path.mkdir(parents=True, exist_ok=True)
-        print(f'Se generó la carpeta Balanzas de comprobación en {rawdata_folder_path}')
-        display_str += f'++ Se generó la carpeta Balanzas de comprobación en {rawdata_folder_path}\n'
 
 
     # Check for Budget folder.
     if budget_folder_path.is_dir():
-        display_str += f'++ Ya existe la carpeta Presupuesto en {rawdata_folder_path}\n'
+        pass
     else:
         budget_folder_path.mkdir(parents=True, exist_ok=True)
-        print(f'Se generó la carpeta Presupuesto en {rawdata_folder_path}/n')
-        display_str += f'++ Se generó la carpeta Presupuesto en {rawdata_folder_path}\n'
 
     return plantilla, display_str
 
@@ -116,10 +111,18 @@ def generate_report(rawdata_folder_path, budget_folder_path, sequence):
 
         summary = summary_report(results)
         
-        message = 'Se ha guardado con el nombre "reporte_presupuesto_anual.xlsx" '
+        report_filename = (
+            f"reporte_presupuesto_anual_{helper_month_year.replace(' ', '_')}.xlsx"
+        )
+        message = f'Se ha guardado con el nombre "{report_filename}" '
         print(message)
         display_str += message + '\n'
-        excel_styler(results, 'reporte_presupuesto_anual.xlsx', summary)
+        excel_styler(
+            results,
+            report_filename,
+            summary,
+            report_period=helper_month_year,
+        )
     elif can_continue == 'n':
         pass
 

@@ -1,0 +1,18 @@
+aesthetic.py - deprecated, originally used to make Error messages clearer in terminal.
+generar_reporte_presupuesto.py - original version of the program. Terminal interface.
+rawdata.py - Functions that manage raw data.
+    rawdata_get_xlsx - Load and prepare rawdata.
+    template_generator - Write xlsx example template.
+    month_year - Get latest month & year from rawdata filenames.
+    data_input_checks - Check rawdata file availability.
+reporter.py - Functions that alter the resulting reports.
+    accumulated_expenditures - Calculated Sum of Expenditures by Account Number.
+    build_result_dataframe - Initial report structure and data.
+    final_touches - Add Totals grouped by Account Number.
+    summary_report - Create secondary report on Sheet 2.
+exceler.py - Excel-related functions.
+    excel_styler - Adapts DF to Excel, adds styling and saves to path.
+binders.py - Functions that bind together rawdata and report functions.
+    path_initialize - set paths used for program.
+    directory_reader - Check if needed fodlers exist. If not, create them.
+    generate_report - Generates reports, passes DF to excel_styler for style and saving.

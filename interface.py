@@ -22,8 +22,6 @@ canvas.grid(columnspan=3, rowspan=3)
 text_box = tk.Text(root, height=30, width=70, padx=15, pady=15)
 text_box.grid(column=1, columnspan=2, row=0, rowspan=3)
 
-text_box.insert(1.0, '++ Inicializando...\n')
-
 plantilla, display_str = directory_reader(template, rawdata_folder, budget_folder)
 
 text_box.insert('end', display_str)
